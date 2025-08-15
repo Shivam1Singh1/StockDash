@@ -62,7 +62,7 @@ const Index = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Stock List Sidebar */}
           <div className="lg:col-span-1">
-            <Card className="h-[calc(100vh-250px)] shadow-elevation">
+            <Card className="h-full shadow-elevation">
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-primary" />
@@ -72,7 +72,7 @@ const Index = () => {
                   {mockStocks.length} stocks tracked
                 </p>
               </CardHeader>
-              <CardContent className="p-3 pt-0">
+              <CardContent className="p-4 pt-0">
                 <StockList
                   stocks={mockStocks}
                   selectedStock={selectedStock}
