@@ -1,94 +1,125 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { TrendingUp, TrendingDown, Activity, DollarSign } from 'lucide-react';
+import { useMemo } from 'react';
+import { Scale, TrendingDown, TrendingUp } from 'lucide-react';
 import { Stock } from '@/types/stock';
+import { StatTile } from '@/components/StatTile';
+import { formatPercent, formatPrice, formatTurnover } from '@/lib/format';
 
 interface MarketSummaryProps {
   stocks: Stock[];
 }
 
-export const MarketSummary = ({ stocks }: MarketSummaryProps) => {
-  const gainers = stocks.filter(s => s.change > 0).length;
-  const losers = stocks.filter(s => s.change < 0).length;
-  const totalValue = stocks.reduce((sum, stock) => sum + stock.price, 0);
-  const avgChange = stocks.reduce((sum, stock) => sum + stock.changePercent, 0) / stocks.length;
+interface Summary {
+  gainers: number;
+  losers: number;
+  unchanged: number;
+  avgChange: number;
+  turnover: number;
+  topGainer: Stock;
+  topLoser: Stock;
+}
 
-  const topGainer = stocks.reduce((max, stock) => 
-    stock.changePercent > max.changePercent ? stock : max
-  );
-  
-  const topLoser = stocks.reduce((min, stock) => 
-    stock.changePercent < min.changePercent ? stock : min
-  );
+const summarise = (stocks: Stock[]): Summary | null => {
+  if (stocks.length === 0) return null;
+
+  let gainers = 0;
+  let losers = 0;
+  let unchanged = 0;
+  let changeSum = 0;
+  let turnover = 0;
+  let topGainer = stocks[0];
+  let topLoser = stocks[0];
+
+  stocks.forEach((stock) => {
+    if (stock.change > 0) gainers += 1;
+    else if (stock.change < 0) losers += 1;
+    else unchanged += 1;
+
+    changeSum += stock.changePercent;
+    turnover += stock.price * stock.volume;
+
+    if (stock.changePercent > topGainer.changePercent) topGainer = stock;
+    if (stock.changePercent < topLoser.changePercent) topLoser = stock;
+  });
+
+  return {
+    gainers,
+    losers,
+    unchanged,
+    avgChange: changeSum / stocks.length,
+    turnover,
+    topGainer,
+    topLoser,
+  };
+};
+
+export const MarketSummary = ({ stocks }: MarketSummaryProps) => {
+  const summary = useMemo(() => summarise(stocks), [stocks]);
+
+  if (!summary) {
+    return (
+      <div className="surface rounded-lg p-6 text-center text-sm text-muted-foreground shadow-elevation">
+        No quotes available to summarise.
+      </div>
+    );
+  }
+
+  const { gainers, losers, unchanged, avgChange, turnover, topGainer, topLoser } =
+    summary;
+  const total = stocks.length;
+  const gainShare = (gainers / total) * 100;
+  const lossShare = (losers / total) * 100;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <Card className="shadow-elevation">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Market Activity</CardTitle>
-          <Activity className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{stocks.length}</div>
-          <p className="text-xs text-muted-foreground">Total Stocks</p>
-          <div className="flex gap-4 mt-2 text-sm">
-            <span className="text-success">↑ {gainers}</span>
-            <span className="text-destructive">↓ {losers}</span>
-          </div>
-        </CardContent>
-      </Card>
+    <section
+      aria-label="Market summary"
+      className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
+    >
+      <StatTile
+        label="Market breadth"
+        value={`${gainers} / ${losers}`}
+        sub={`${total} tracked · ${unchanged} unchanged`}
+        icon={Scale}
+        tone="brand"
+      >
+        <div
+          className="flex h-1.5 overflow-hidden rounded-full bg-muted"
+          role="img"
+          aria-label={`${gainers} advancing, ${losers} declining, ${unchanged} unchanged`}
+        >
+          <span
+            className="bg-success transition-all duration-500 ease-smooth"
+            style={{ width: `${gainShare}%` }}
+          />
+          <span
+            className="bg-destructive transition-all duration-500 ease-smooth"
+            style={{ width: `${lossShare}%` }}
+          />
+        </div>
+      </StatTile>
 
-      <Card className="shadow-elevation">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Portfolio Value</CardTitle>
-          <DollarSign className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">₹{totalValue.toFixed(0)}</div>
-          <p className="text-xs text-muted-foreground">Combined Price</p>
-          <div className={`flex items-center gap-1 mt-2 text-sm ${
-            avgChange >= 0 ? 'text-success' : 'text-destructive'
-          }`}>
-            {avgChange >= 0 ? (
-              <TrendingUp className="h-3 w-3" />
-            ) : (
-              <TrendingDown className="h-3 w-3" />
-            )}
-            <span>{avgChange.toFixed(2)}% avg</span>
-          </div>
-        </CardContent>
-      </Card>
+      <StatTile
+        label="Average move"
+        value={formatPercent(avgChange)}
+        sub={`Equal-weighted · turnover ${formatTurnover(turnover)}`}
+        icon={avgChange >= 0 ? TrendingUp : TrendingDown}
+        tone={avgChange >= 0 ? 'gain' : 'loss'}
+      />
 
-      <Card className="shadow-elevation">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Top Gainer</CardTitle>
-          <TrendingUp className="h-4 w-4 text-success" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-lg font-bold text-success">
-            +{topGainer.changePercent.toFixed(2)}%
-          </div>
-          <p className="text-xs text-muted-foreground">{topGainer.symbol}</p>
-          <div className="text-sm text-muted-foreground mt-1">
-            ₹{topGainer.price.toFixed(2)}
-          </div>
-        </CardContent>
-      </Card>
+      <StatTile
+        label="Top gainer"
+        value={formatPercent(topGainer.changePercent)}
+        sub={`${topGainer.symbol} · ${formatPrice(topGainer.price)}`}
+        icon={TrendingUp}
+        tone="gain"
+      />
 
-      <Card className="shadow-elevation">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Top Loser</CardTitle>
-          <TrendingDown className="h-4 w-4 text-destructive" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-lg font-bold text-destructive">
-            {topLoser.changePercent.toFixed(2)}%
-          </div>
-          <p className="text-xs text-muted-foreground">{topLoser.symbol}</p>
-          <div className="text-sm text-muted-foreground mt-1">
-            ₹{topLoser.price.toFixed(2)}
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+      <StatTile
+        label="Top loser"
+        value={formatPercent(topLoser.changePercent)}
+        sub={`${topLoser.symbol} · ${formatPrice(topLoser.price)}`}
+        icon={TrendingDown}
+        tone="loss"
+      />
+    </section>
   );
 };

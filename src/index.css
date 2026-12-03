@@ -2,94 +2,231 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    /* Professional Fintech Dark Theme */
-    --background: 220 13% 8%;
-    --foreground: 220 9% 96%;
+    color-scheme: dark;
 
-    --card: 220 13% 11%;
-    --card-foreground: 220 9% 96%;
+    /* Surfaces — graphite */
+    --background: 220 14% 7%;
+    --foreground: 210 16% 95%;
 
-    --popover: 220 13% 11%;
-    --popover-foreground: 220 9% 96%;
+    --card: 220 12% 11%;
+    --card-foreground: 210 16% 95%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 220 13% 8%;
+    --popover: 220 13% 13%;
+    --popover-foreground: 210 16% 95%;
 
-    --secondary: 220 13% 15%;
-    --secondary-foreground: 220 9% 85%;
+    /* Accent — polished silver. Light enough to need dark text on top. */
+    --primary: 210 15% 82%;
+    --primary-foreground: 220 20% 9%;
 
-    --muted: 220 13% 15%;
-    --muted-foreground: 220 9% 65%;
+    --metal-foreground: 220 22% 10%;
 
-    --accent: 220 13% 18%;
-    --accent-foreground: 220 9% 96%;
+    --secondary: 220 10% 17%;
+    --secondary-foreground: 210 14% 90%;
 
-    /* Financial Colors */
-    --success: 142 71% 45%;
-    --success-foreground: 220 13% 8%;
-    
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 220 9% 96%;
+    --muted: 220 10% 15%;
+    --muted-foreground: 215 12% 66%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 220 13% 8%;
+    --accent: 220 10% 21%;
+    --accent-foreground: 210 16% 95%;
 
-    --border: 220 13% 18%;
-    --input: 220 13% 15%;
-    --ring: 217 91% 60%;
+    /* Market semantics */
+    --success: 152 58% 48%;
+    --success-foreground: 150 90% 6%;
 
-    --radius: 0.75rem;
+    --destructive: 358 68% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(224 76% 48%));
-    --gradient-success: linear-gradient(135deg, hsl(142 71% 45%), hsl(160 84% 39%));
-    --gradient-destructive: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 93% 41%));
-    
-    /* Chart Colors */
-    --chart-1: 217 91% 60%;
-    --chart-2: 142 71% 45%;
-    --chart-3: 0 84% 60%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 280 100% 70%;
+    --warning: 40 90% 60%;
+    --warning-foreground: 36 90% 8%;
 
-    /* Shadows */
-    --shadow-elevation: 0 4px 20px hsl(220 13% 5% / 0.3);
-    --shadow-glow: 0 0 20px hsl(217 91% 60% / 0.15);
+    /* Lines & controls */
+    --border: 218 10% 21%;
+    --input: 218 10% 25%;
+    --ring: 210 18% 74%;
 
-    /* Transitions */
+    --radius: 0.85rem;
+
+    --gradient-metal: linear-gradient(
+      135deg,
+      hsl(210 18% 94%) 0%,
+      hsl(212 12% 72%) 22%,
+      hsl(210 20% 90%) 40%,
+      hsl(214 10% 58%) 62%,
+      hsl(210 16% 84%) 82%,
+      hsl(214 12% 66%) 100%
+    );
+
+    /* Flatter metal for large fills, where the full ramp would be busy. */
+    --gradient-chrome: linear-gradient(
+      160deg,
+      hsl(210 16% 88%) 0%,
+      hsl(212 12% 70%) 48%,
+      hsl(214 12% 60%) 100%
+    );
+
+    /* The accent gradient every brand surface uses. */
+    --gradient-primary: var(--gradient-chrome);
+    --gradient-success: linear-gradient(135deg, hsl(152 58% 50%), hsl(168 62% 38%));
+    --gradient-destructive: linear-gradient(135deg, hsl(358 68% 60%), hsl(342 70% 46%));
+
+    /* Gradient-clipped wordmark — bright, for a dark page. */
+    --gradient-wordmark: linear-gradient(
+      100deg,
+      hsl(210 20% 98%),
+      hsl(212 14% 76%) 45%,
+      hsl(210 22% 96%)
+    );
+
+    /* Frosted graphite glass. */
+    --gradient-surface: linear-gradient(
+      160deg,
+      hsl(220 12% 14% / 0.92),
+      hsl(222 14% 8% / 0.92)
+    );
+
+    --gradient-sheen: linear-gradient(
+      90deg,
+      transparent,
+      hsl(210 30% 100% / 0.1),
+      transparent
+    );
+
+    /* Page backdrop — cool silver light pooling at the edges, no colour. */
+    --backdrop:
+      radial-gradient(62rem 34rem at 10% -10%, hsl(210 24% 82% / 0.1), transparent 62%),
+      radial-gradient(50rem 30rem at 94% 2%, hsl(214 20% 74% / 0.08), transparent 64%),
+      radial-gradient(46rem 28rem at 50% 110%, hsl(210 18% 70% / 0.06), transparent 66%);
+
+    /* Chart series — silver leads, semantics follow, steel closes. */
+    --chart-1: 210 16% 80%;
+    --chart-2: 152 58% 48%;
+    --chart-3: 358 68% 60%;
+    --chart-4: 40 90% 60%;
+    --chart-5: 225 20% 72%;
+
+    /* Elevation */
+    --shadow-elevation: 0 1px 0 0 hsl(210 40% 100% / 0.05) inset,
+      0 16px 40px -20px hsl(220 50% 2% / 0.9);
+    --shadow-raised: 0 1px 0 0 hsl(210 40% 100% / 0.08) inset,
+      0 24px 60px -24px hsl(220 50% 2% / 0.95);
+    --shadow-glow: 0 0 0 1px hsl(210 20% 80% / 0.28),
+      0 14px 40px -16px hsl(210 24% 78% / 0.3);
+    /* The bevel that makes a plate look stamped rather than painted. */
+    --shadow-metal: 0 1px 0 0 hsl(210 40% 100% / 0.45) inset,
+      0 -1px 0 0 hsl(220 30% 10% / 0.35) inset,
+      0 8px 18px -8px hsl(220 40% 2% / 0.7);
+
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .light {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --success: 142 71% 45%;
+    color-scheme: light;
+
+    --background: 32 40% 97%;
+    --foreground: 24 32% 12%;
+
+    --card: 36 50% 99%;
+    --card-foreground: 24 32% 12%;
+
+    --popover: 36 50% 99%;
+    --popover-foreground: 24 32% 12%;
+
+    /* Burnt orange: the lightest value that still takes white ink at AA. */
+    --primary: 24 90% 38%;
+    --primary-foreground: 36 100% 98%;
+
+    /* Ink for the bright copper plate. */
+    --metal-foreground: 24 45% 14%;
+
+    --secondary: 32 40% 92%;
+    --secondary-foreground: 24 32% 18%;
+
+    --muted: 32 36% 93%;
+    --muted-foreground: 26 22% 38%;
+
+    --accent: 30 44% 89%;
+    --accent-foreground: 24 32% 18%;
+
+    --success: 152 60% 30%;
     --success-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --warning: 38 92% 50%;
+
+    --destructive: 344 72% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 45 92% 27%;
     --warning-foreground: 0 0% 100%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217 91% 60%;
+
+    --border: 30 28% 86%;
+    --input: 30 28% 83%;
+    --ring: 24 90% 42%;
+
+    /* Brushed copper: the same six-band structure as the silver, warmed. */
+    --gradient-metal: linear-gradient(
+      135deg,
+      hsl(36 94% 88%) 0%,
+      hsl(26 82% 68%) 22%,
+      hsl(38 96% 90%) 40%,
+      hsl(22 74% 56%) 62%,
+      hsl(34 92% 84%) 82%,
+      hsl(24 78% 64%) 100%
+    );
+
+    /* Flat fill that carries white ink — hence the dark end of the ramp. */
+    --gradient-chrome: linear-gradient(
+      160deg,
+      hsl(28 88% 38%) 0%,
+      hsl(22 90% 32%) 52%,
+      hsl(16 88% 26%) 100%
+    );
+
+    --gradient-primary: var(--gradient-chrome);
+    --gradient-success: linear-gradient(135deg, hsl(152 60% 32%), hsl(168 64% 26%));
+    --gradient-destructive: linear-gradient(135deg, hsl(344 72% 46%), hsl(332 74% 38%));
+
+    /* Dark-to-bright-to-dark orange, so it reads on a cream page. */
+    --gradient-wordmark: linear-gradient(
+      100deg,
+      hsl(16 86% 28%),
+      hsl(30 92% 46%) 45%,
+      hsl(14 84% 26%)
+    );
+
+    --gradient-surface: linear-gradient(
+      160deg,
+      hsl(36 70% 100% / 0.92),
+      hsl(32 48% 97% / 0.9)
+    );
+
+    --gradient-sheen: linear-gradient(
+      90deg,
+      transparent,
+      hsl(24 32% 12% / 0.06),
+      transparent
+    );
+
+    /* Warm light pooling at the page edges. */
+    --backdrop:
+      radial-gradient(62rem 34rem at 10% -10%, hsl(28 94% 56% / 0.2), transparent 62%),
+      radial-gradient(50rem 30rem at 94% 2%, hsl(16 88% 52% / 0.15), transparent 64%),
+      radial-gradient(46rem 28rem at 50% 110%, hsl(40 96% 58% / 0.14), transparent 66%);
+
+    --chart-1: 24 90% 42%;
+    --chart-2: 152 60% 30%;
+    --chart-3: 344 72% 44%;
+    --chart-4: 45 92% 30%;
+    --chart-5: 14 72% 44%;
+
+    --shadow-elevation: 0 1px 2px hsl(24 40% 16% / 0.07),
+      0 12px 32px -16px hsl(22 44% 18% / 0.2);
+    --shadow-raised: 0 2px 4px hsl(24 40% 16% / 0.09),
+      0 20px 48px -20px hsl(22 44% 18% / 0.24);
+    --shadow-glow: 0 0 0 1px hsl(24 90% 42% / 0.3),
+      0 14px 36px -16px hsl(26 92% 46% / 0.32);
+    --shadow-metal: 0 1px 0 0 hsl(40 100% 98% / 0.7) inset,
+      0 -1px 0 0 hsl(20 50% 18% / 0.18) inset,
+      0 8px 18px -10px hsl(22 60% 26% / 0.4);
   }
 }
 
@@ -98,7 +235,192 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    /* The backdrop is fixed so it never scrolls away from long dashboards. */
+    background-image: var(--backdrop);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    /* A theme flip is a deliberate change of state, so let it read as one. */
+    transition: background-color 0.4s ease, color 0.3s ease;
+  }
+
+  #root {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  /* Financial figures must align in columns. */
+  th,
+  td,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.3);
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Scrollbars that match the theme instead of the OS. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  /* Frosted panel used by the header, cards and popovers. */
+  .surface {
+    background-image: var(--gradient-surface);
+    @apply border border-border/80 backdrop-blur-xl;
+  }
+
+  /* Hairline highlight along the top edge — reads as a lit glass edge. */
+  .sheen {
+    position: relative;
+  }
+
+  .sheen::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: var(--gradient-sheen);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* A stamped metal plate: brushed face plus a top/bottom bevel. */
+  .metal {
+    background-image: var(--gradient-metal);
+    box-shadow: var(--shadow-metal);
+  }
+
+  .metal-text {
+    background-image: var(--gradient-wordmark);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  @supports (-webkit-background-clip: text) or (background-clip: text) {
+    .metal-text {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* A slow highlight travelling across a metal face. Decorative only. */
+  .metal-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .metal-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      hsl(0 0% 100% / 0.5) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    animation: metal-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+
+  /* Machined inner rim for cards, on top of the normal elevation. */
+  .edge {
+    box-shadow: var(--shadow-elevation), 0 0 0 1px hsl(var(--primary) / 0.06) inset;
+  }
+
+  .text-gain {
+    @apply text-success;
+  }
+
+  .text-loss {
+    @apply text-destructive;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes metal-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .metal-sweep::after {
+    display: none;
   }
 }
